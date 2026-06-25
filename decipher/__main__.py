@@ -55,6 +55,14 @@ def cli():
         choices=["add", "burn"],
         help="whether to perform subtitle add or burn action",
     )
+    t.add_argument(
+        "--backend",
+        type=str,
+        default="whisper",
+        choices=["whisper", "pegasus"],
+        help="transcription backend: local 'whisper' (default) or TwelveLabs "
+        "'pegasus' (cloud, requires TWELVELABS_API_KEY)",
+    )
 
     s = subparsers.add_parser("subtitle", help="subtitle a video")
     s.add_argument(
@@ -106,6 +114,7 @@ def main():
             args.task,
             args.batch_size,
             args.subtitle_action,
+            args.backend,
         )
     elif args.action == "subtitle":
         output = subtitle(

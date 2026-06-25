@@ -13,6 +13,9 @@ setup(
         'ffutils',
         'stable-ts==2.17.3',
     ],
+    extras_require={
+        'pegasus': ['twelvelabs>=1.2.8'],
+    },
     packages=find_packages(),
     entry_points={
         'console_scripts': [

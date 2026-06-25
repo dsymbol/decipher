@@ -92,3 +92,29 @@ Generate and burn subtitles into video without validating transcription:
 ```bash
 decipher transcribe -i video.mp4 --model small --subtitle_action burn
 ```
+
+#### TwelveLabs Pegasus backend (optional)
+
+By default decipher transcribes locally with Whisper. You can optionally use
+[TwelveLabs](https://twelvelabs.io) Pegasus instead — a video understanding
+model that reads the video directly (not just the audio track), so it can use
+on-screen context when transcribing. This is fully opt-in; the default
+behaviour is unchanged.
+
+Install the extra and set your API key (a free key is available at
+[twelvelabs.io](https://twelvelabs.io) with a generous free tier):
+
+```bash
+pip install "decipher[pegasus]"
+export TWELVELABS_API_KEY=tlk_...
+```
+
+Then pass `--backend pegasus`:
+
+```bash
+decipher transcribe -i video.mp4 --backend pegasus
+```
+
+Transcription runs in the cloud, so no local GPU is required. The video is
+uploaded to your TwelveLabs account; manage uploaded assets via the TwelveLabs
+dashboard.

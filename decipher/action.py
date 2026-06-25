@@ -46,6 +46,7 @@ def transcribe(
     task="transcribe",
     batch_size=24,
     subtitle_action=None,
+    backend="whisper",
 ) -> PathStore:
     video_in = Path(video_in).absolute()
     assert video_in.exists(), f"File {video_in} does not exist"
@@ -53,16 +54,27 @@ def transcribe(
     output_dir = Path(output_dir).absolute()
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    with TemporaryDirectory() as _tempdir:
-        tempdir = Path(_tempdir)
-        audio_file = str(tempdir / "audio.aac")
+    if backend == "pegasus":
+        # Pegasus reads the video directly, so no audio extraction is needed.
+        from .pegasus import video_to_srt
 
-        ffprog(
-            ["ffmpeg", "-y", "-i", str(video_in), "-vn", "-c:a", "aac", audio_file],
-            desc=f"Extracting audio from video",
+        pegasus_model = model if model.startswith("pegasus") else "pegasus1.5"
+        srt_text = video_to_srt(str(video_in), model=pegasus_model)
+    elif backend == "whisper":
+        with TemporaryDirectory() as _tempdir:
+            tempdir = Path(_tempdir)
+            audio_file = str(tempdir / "audio.aac")
+
+            ffprog(
+                ["ffmpeg", "-y", "-i", str(video_in), "-vn", "-c:a", "aac", audio_file],
+                desc=f"Extracting audio from video",
+            )
+
+            srt_text = audio_to_srt(audio_file, model, task, language, batch_size)
+    else:
+        raise ValueError(
+            f"Unknown backend {backend!r}, expected 'whisper' or 'pegasus'"
         )
-
-        srt_text = audio_to_srt(audio_file, model, task, language, batch_size)
 
     srt_file = output_dir / f"{video_in.stem}.srt"
     with open(srt_file, "w", encoding="utf-8") as f:
