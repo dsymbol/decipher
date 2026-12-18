@@ -9,10 +9,16 @@ robustness to accents, background noise and technical language.
 
 ## Getting Started
 
-There are two different ways to begin using decipher, depending on your preferences:
+There are three different ways to begin using decipher, depending on your preferences:
 
+* [`Online (Browser)`](#online-browser)
 * [`Google Colab`](#google-colab)
 * [`Manual`](#manual)
+
+### Online (Browser)
+[![Try Decipher: Video Subtitle Transcriber on Socialistic](https://socialistic.ai/api/embed/decipher-104b45?lang=en)](https://socialistic.ai/en/skill/decipher-104b45?utm_source=github&utm_medium=readme&utm_campaign=20261209-audio-transcription&utm_content=badge)
+
+[Run Decipher on a video file online](https://socialistic.ai/en/skill/decipher-104b45?utm_source=github&utm_medium=readme&utm_campaign=20261209-audio-transcription&utm_content=hyperlink) — upload an `MP4`/`MOV`/`MKV` (or `.srt`) to get the `.srt` transcript and optional burned or embedded subtitles back without installing Python/ffmpeg or using a Google account. Runs on CPU and works best on short clips (use Google Colab GPU or a local install for long videos).
 
 ### Google Colab
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dsymbol/decipher/blob/main/notebook.ipynb)
